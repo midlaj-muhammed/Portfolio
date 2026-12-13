@@ -82,6 +82,7 @@ export default function MoreProjects() {
               width={600}
               height={375}
               sizes="300px"
+              loading="lazy"
               className={`aspect-[16/10] w-full object-cover object-top ${current?.title === p.title ? "block" : "hidden"}`}
             />
           ))}

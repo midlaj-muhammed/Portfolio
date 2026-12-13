@@ -7,6 +7,7 @@ import Footer from "@/components/Footer";
 import SmoothScroll from "@/components/motion/SmoothScroll";
 import Reveals from "@/components/motion/Reveals";
 import Cursor from "@/components/motion/Cursor";
+import Preloader from "@/components/Preloader";
 
 const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-archivo" });
 const geist = Geist({ subsets: ["latin"], variable: "--font-geist" });
@@ -34,8 +35,8 @@ export const viewport: Viewport = {
   themeColor: "#eeede8",
 };
 
-// Runs before paint: enables motion pre-states.
-const boot = `(function(){try{var d=document.documentElement;if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.classList.add('motion-ok');}catch(e){}})();`;
+// Runs before paint: enables motion pre-states, and the intro preloader once per session on the home page.
+const boot = `(function(){try{var d=document.documentElement;if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.classList.add('motion-ok');if(location.pathname==='/'&&!sessionStorage.getItem('pl')){sessionStorage.setItem('pl','1');d.classList.add('has-preloader');}}catch(e){}})();`;
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -56,6 +57,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </head>
       <body>
+        <Preloader />
         <a href="#main" className="skip-link">
           Skip to content
         </a>

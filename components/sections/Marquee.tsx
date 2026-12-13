@@ -15,6 +15,11 @@ export default function Marquee({ items }: { items: string[] }) {
       let dir = -1;
       let boost = 0;
       let active = false;
+      let half = el.scrollWidth / 2;
+      const ro = new ResizeObserver(() => {
+        half = el.scrollWidth / 2;
+      });
+      ro.observe(el);
       const st = ScrollTrigger.create({
         trigger: root.current,
         start: "top bottom",
@@ -27,8 +32,7 @@ export default function Marquee({ items }: { items: string[] }) {
       });
       const setX = gsap.quickSetter(el, "x", "px");
       const tick = (_t: number, delta: number) => {
-        if (!active) return;
-        const half = el.scrollWidth / 2;
+        if (!active || !half) return;
         boost *= 0.93;
         x += dir * (1 + boost) * delta * 0.06;
         x = gsap.utils.wrap(-half, 0, x);
@@ -37,6 +41,7 @@ export default function Marquee({ items }: { items: string[] }) {
       gsap.ticker.add(tick);
       return () => {
         gsap.ticker.remove(tick);
+        ro.disconnect();
         st.kill();
       };
     },

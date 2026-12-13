@@ -2,10 +2,10 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useRef, useState, type MouseEvent } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { usePathname } from "next/navigation";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
-import { scrollToTarget } from "@/components/motion/SmoothScroll";
+import { lockScroll, scrollToTarget } from "@/components/motion/SmoothScroll";
 import { profile } from "@/content/profile";
 import { asset } from "@/lib/asset";
 
@@ -23,15 +23,23 @@ export default function Header() {
   const header = useRef<HTMLElement>(null);
   const bar = useRef<HTMLDivElement>(null);
 
+  useEffect(() => {
+    lockScroll(open);
+    return () => lockScroll(false);
+  }, [open]);
+
   useGSAP(
     () => {
+      let hidden = false;
       const st = ScrollTrigger.create({
         start: 0,
         end: "max",
         onUpdate(self) {
           if (bar.current) bar.current.style.transform = `scaleX(${self.progress})`;
           const hide = self.direction === 1 && self.scroll() > 240;
-          gsap.to(header.current, { yPercent: hide ? -140 : 0, duration: 0.5, ease: "power3.out", overwrite: true });
+          if (hide === hidden) return;
+          hidden = hide;
+          gsap.to(header.current, { yPercent: hide ? -140 : 0, duration: 0.45, ease: "power3.out", overwrite: true });
         },
       });
       return () => st.kill();
@@ -105,7 +113,7 @@ export default function Header() {
         id="mobile-menu"
         hidden={!open}
         data-lenis-prevent
-        className="fixed inset-0 z-40 flex flex-col justify-between bg-paper px-6 pb-10 pt-28 md:hidden"
+        className="fixed inset-0 z-40 flex flex-col justify-between overflow-y-auto bg-paper px-6 pb-10 pt-28 md:hidden"
         onKeyDown={(e) => e.key === "Escape" && setOpen(false)}
       >
         <ul className="space-y-1">

@@ -198,6 +198,7 @@ html.cursor-on [contenteditable="true"] {
   z-index: 90;
   pointer-events: none;
   opacity: 0.06;
+  transform: translateZ(0);
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
 }
 
@@ -544,4 +545,88 @@ code.inline {
 }
 .panel-in {
   animation: panel-in 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Preloader: one curtain per session on the home page (class set by the boot script in layout.tsx). */
+@property --pl-n {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 0;
+}
+.preloader {
+  display: none;
+}
+.has-preloader .preloader {
+  --pl-in: 1.2s;
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  padding: 1.5rem clamp(1.25rem, 4vw, 3rem) 2rem;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  pointer-events: none;
+  animation: preloader-out 0.85s var(--ease-quart) 1.45s forwards;
+}
+.preloader-label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+.preloader-count {
+  align-self: end;
+  font-family: var(--font-display);
+  font-stretch: 62%;
+  font-weight: 850;
+  font-size: clamp(6rem, 24vw, 20rem);
+  line-height: 0.8;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  animation: preloader-count var(--pl-in) var(--ease-quart) forwards;
+  counter-reset: pl var(--pl-n);
+}
+.preloader-count::after {
+  content: counter(pl);
+}
+.preloader-bar {
+  height: 2px;
+  margin-top: 1.5rem;
+  background: var(--color-accent);
+  transform-origin: left;
+  transform: scaleX(0);
+  animation: preloader-bar var(--pl-in) var(--ease-quart) forwards;
+}
+@keyframes preloader-count {
+  to {
+    --pl-n: 100;
+  }
+}
+@keyframes preloader-bar {
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes preloader-out {
+  to {
+    transform: translateY(-100%);
+    visibility: hidden;
+  }
+}
+/* Hold the hero intro until the curtain lifts. */
+.has-preloader {
+  --intro: 1.5s;
+}
+.has-preloader .editorial-hero .hero-name-line > span {
+  animation-delay: 1.5s;
+}
+.has-preloader .editorial-hero .hero-name-line:nth-child(2) > span {
+  animation-delay: 1.58s;
+}
+.has-preloader .editorial-hero .hero-introduction,
+.has-preloader .editorial-hero .hero-portrait-stage,
+.has-preloader .editorial-hero .hero-portrait figcaption {
+  animation-delay: 1.7s;
 }
