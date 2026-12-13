@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { CSSProperties } from "react";
+import { asset } from "@/lib/asset";
 
 /** Cut-out portrait. "hero": full figure over a watercolour glow. "bust": head and shoulders dissolving into halftone. */
 export default function Portrait({
@@ -36,7 +37,7 @@ export default function Portrait({
         </>
       )}
       <Image
-        src="/images/portrait-cutout.webp"
+        src={asset("/images/portrait-cutout.webp")}
         alt="Muhammed Midlaj"
         width={871}
         height={1200}

@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { asset } from "@/lib/asset";
 import { useRef, useState, type CSSProperties, type PointerEvent } from "react";
 
 export default function HeroPortraitLens() {
@@ -38,7 +39,7 @@ export default function HeroPortraitLens() {
     >
       {/* Base editorial portrait */}
       <Image
-        src="/images/portrait.webp"
+        src={asset("/images/portrait.webp")}
         alt="Portrait of Muhammed Midlaj"
         width={871}
         height={1200}
@@ -87,7 +88,7 @@ export default function HeroPortraitLens() {
 
         {/* Cutout subject */}
         <Image
-          src="/images/portrait-cutout.webp"
+          src={asset("/images/portrait-cutout.webp")}
           alt=""
           width={871}
           height={1200}

@@ -1,3 +1,5 @@
+import { asset } from "@/lib/asset";
+
 export type AppScreen = { src: string; alt: string; tone?: "light" | "dark" };
 
 export type Project = {
@@ -35,7 +37,7 @@ export const projects: Project[] = [
     live: "https://tryriskradar.vercel.app",
     repo: gh("RiskRadar"),
     extra: { label: "npm", href: "https://www.npmjs.com/package/riskradar-cli" },
-    image: "/projects/riskradar.webp",
+    image: asset("/projects/riskradar.webp"),
     problem:
       "Dependency scanners flood teams with vulnerability alerts, most of which never touch running code. Teams either ignore the noise or lose days triaging it, and the real risks hide in the pile.",
     highlights: [
@@ -61,13 +63,13 @@ export const projects: Project[] = [
     live: "https://calor-ai-web-tau.vercel.app/",
     liveLabel: "Get the app",
     repo: gh("CalorAI"),
-    image: "/projects/calorai/food-analysis.webp",
+    image: asset("/projects/calorai/food-analysis.webp"),
     frameLabel: "CalorAI · React Native app",
     screens: [
-      { src: "/projects/calorai/onboarding.webp", alt: "CalorAI onboarding screen", tone: "dark" },
-      { src: "/projects/calorai/log-food.webp", alt: "CalorAI Log Food screen with the AI food scanner" },
-      { src: "/projects/calorai/food-analysis.webp", alt: "CalorAI food analysis results with detected items and macros" },
-      { src: "/projects/calorai/progress-screen.webp", alt: "CalorAI progress screen with weekly charts" },
+      { src: asset("/projects/calorai/onboarding.webp"), alt: "CalorAI onboarding screen", tone: "dark" },
+      { src: asset("/projects/calorai/log-food.webp"), alt: "CalorAI Log Food screen with the AI food scanner" },
+      { src: asset("/projects/calorai/food-analysis.webp"), alt: "CalorAI food analysis results with detected items and macros" },
+      { src: asset("/projects/calorai/progress-screen.webp"), alt: "CalorAI progress screen with weekly charts" },
     ],
     problem:
       "Calorie tracking fails because logging is tedious. Searching food databases and weighing portions for every meal is why most people give up within a week.",
@@ -94,7 +96,7 @@ export const projects: Project[] = [
     live: "https://replay-ai-memory-layer-for-humanity.vercel.app/",
     repo: gh("Replay-AI_Memory_Layer_for_Humanity"),
     extra: { label: "PyPI", href: "https://pypi.org/project/replay-ai/" },
-    image: "/projects/replay.webp",
+    image: asset("/projects/replay.webp"),
     problem:
       "Developers solve the same problems again and again because shell history is only searchable by exact text, not by what you meant.",
     highlights: [
@@ -118,7 +120,7 @@ export const projects: Project[] = [
     stack: ["Python", "XGBoost", "FastAPI", "React", "TypeScript"],
     live: "https://trycarvalue.vercel.app",
     repo: gh("carvalue-uae"),
-    image: "/projects/carvalue.webp",
+    image: asset("/projects/carvalue.webp"),
     problem:
       "Used-car prices in the UAE vary widely across emirates, makes and listing density. Sellers and buyers have no quick, honest reference point.",
     highlights: [
@@ -142,7 +144,7 @@ export const projects: Project[] = [
     stack: ["TypeScript", "TensorFlow.js", "React", "WebRTC"],
     live: "https://face-attend-ai-powered-attendance-s.vercel.app/",
     repo: gh("FaceAttend-AI-Powered-Attendance-System"),
-    image: "/projects/faceattend.webp",
+    image: asset("/projects/faceattend.webp"),
     problem:
       "Manual roll calls waste class time, while most face-recognition systems upload biometric photos to someone else's server.",
     highlights: [
@@ -165,7 +167,7 @@ export const projects: Project[] = [
     stack: ["Next.js 16", "React 19", "Convex", "Razorpay", "Tailwind CSS v4", "TypeScript"],
     live: "https://bidrank-live.vercel.app",
     repo: gh("bidrank"),
-    image: "/projects/bidrank.webp",
+    image: asset("/projects/bidrank.webp"),
     problem:
       "Product directories rank listings in ways nobody can see. Founders pay for placement without knowing what it bought or how long it will last.",
     highlights: [
@@ -197,7 +199,7 @@ export const moreProjects: MiniProject[] = [
     year: 2026,
     stack: "TypeScript · Vision AI · Clerk",
     href: "https://leaf-lens-one.vercel.app",
-    image: "/projects/leaflens.webp",
+    image: asset("/projects/leaflens.webp"),
   },
   {
     title: "IdeaStruct",
@@ -205,7 +207,7 @@ export const moreProjects: MiniProject[] = [
     year: 2025,
     stack: "Next.js · Supabase · Gemini",
     href: "https://idea-struct.vercel.app",
-    image: "/projects/ideastruct.webp",
+    image: asset("/projects/ideastruct.webp"),
   },
   {
     title: "VeedUndo",
@@ -213,7 +215,7 @@ export const moreProjects: MiniProject[] = [
     year: 2026,
     stack: "Next.js · TypeScript",
     href: "https://veedundo.vercel.app",
-    image: "/projects/veedundo.webp",
+    image: asset("/projects/veedundo.webp"),
   },
   {
     title: "WriteGenuine",
@@ -221,7 +223,7 @@ export const moreProjects: MiniProject[] = [
     year: 2025,
     stack: "TypeScript · NLP",
     href: "https://writegenuine.netlify.app/",
-    image: "/projects/writegenuine.webp",
+    image: asset("/projects/writegenuine.webp"),
   },
   {
     title: "Explainable AI Credit Scoring",

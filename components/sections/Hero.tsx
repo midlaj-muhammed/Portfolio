@@ -6,6 +6,7 @@ import GlyphField from "@/components/motion/GlyphField";
 import { LocalTime } from "@/components/ui/client-bits";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { profile } from "@/content/profile";
+import { asset } from "@/lib/asset";
 
 const CHIPS = [
   { text: "rag.retrieve(top_k=8)", pos: "left-[50%] top-[44%]", dx: -140, dy: -70, d: "1.0s", show: "hidden md:flex" },
@@ -130,7 +131,7 @@ export default function Hero() {
         className="pointer-events-none absolute bottom-0 left-1/2 h-[64svh] -translate-x-1/2 origin-bottom md:left-[70%] md:h-[84svh]"
       >
         <Image
-          src="/images/portrait-cutout.webp"
+          src={asset("/images/portrait-cutout.webp")}
           alt="Muhammed Midlaj"
           width={871}
           height={1200}

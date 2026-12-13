@@ -8,6 +8,7 @@ import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { serif } from "@/lib/fonts";
 import { announcePlane } from "@/lib/plane-events";
 import { profile } from "@/content/profile";
+import { asset } from "@/lib/asset";
 
 type Phase = "idle" | "drag" | "flying" | "hit";
 type Vec = { x: number; y: number };
@@ -590,7 +591,7 @@ export default function Contact() {
       >
         <div ref={skyWindow} className="absolute inset-0 will-change-transform" aria-hidden="true">
           <div ref={daySky} className="absolute inset-0">
-            <Image src="/images/game/sky-day.webp" alt="" fill sizes="100vw" className="object-cover object-[50%_100%]" />
+            <Image src={asset("/images/game/sky-day.webp")} alt="" fill sizes="100vw" className="object-cover object-[50%_100%]" />
           </div>
           <div
             ref={sunGlow}
@@ -598,7 +599,7 @@ export default function Contact() {
           />
           <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(255,176,96,0.25)_0%,rgba(255,122,84,0.5)_68%,rgba(255,156,104,0.4)_100%)] opacity-0 mix-blend-soft-light" ref={golden} />
           <div ref={nightSky} className="absolute inset-0 opacity-0 will-change-[opacity,transform]">
-            <Image src="/images/game/sky-night.webp" alt="" fill sizes="100vw" className="object-cover object-[50%_100%]" />
+            <Image src={asset("/images/game/sky-night.webp")} alt="" fill sizes="100vw" className="object-cover object-[50%_100%]" />
           </div>
           <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(34,18,104,0.6)_0%,rgba(150,62,140,0.35)_100%)] opacity-0 mix-blend-multiply" ref={dusk} />
           <div ref={nightFx} className="pointer-events-none absolute inset-0 opacity-0">
@@ -618,7 +619,7 @@ export default function Contact() {
 
         <div ref={sling} className="absolute bottom-[14%] left-[20%] h-[clamp(130px,23vh,230px)] -translate-x-1/2 sm:bottom-[9%] sm:left-[14%]">
           <Image
-            src="/images/game/slingshot.webp"
+            src={asset("/images/game/slingshot.webp")}
             alt=""
             width={360}
             height={582}
@@ -634,7 +635,7 @@ export default function Contact() {
           <span className="lantern-glow pointer-events-none absolute left-[87%] top-[44%] aspect-square w-[150%] -translate-x-1/2 -translate-y-1/2 rounded-full transition-transform duration-500 group-data-[hit=1]:scale-150" />
           <span data-plane-origin className="pointer-events-none absolute left-[20%] top-[31.5%] size-0" aria-hidden="true" />
           <Image
-            src="/images/game/mailbox.webp"
+            src={asset("/images/game/mailbox.webp")}
             alt=""
             width={520}
             height={895}

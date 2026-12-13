@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { scrollToTarget } from "@/components/motion/SmoothScroll";
 import { profile } from "@/content/profile";
+import { asset } from "@/lib/asset";
 
 const nav = [
   { label: "Work", href: "/#work" },
@@ -56,7 +57,7 @@ export default function Header() {
           className="flex items-center gap-2.5 rounded-full border border-line bg-card/80 py-1.5 pl-1.5 pr-4 backdrop-blur-md"
           data-magnetic
         >
-          <Image src="/images/avatar.webp" alt="" width={34} height={34} className="rounded-full" />
+          <Image src={asset("/images/avatar.webp")} alt="" width={34} height={34} className="rounded-full" />
           <span className="leading-tight">
             <span className="block text-[13px] font-semibold">{profile.name}</span>
             <span className="block font-mono text-[10px] uppercase tracking-wider text-muted">{profile.role}</span>

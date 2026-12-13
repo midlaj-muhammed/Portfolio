@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { SectionLabel } from "@/components/ui/primitives";
 import { profile } from "@/content/profile";
+import { asset } from "@/lib/asset";
 
 export default function About() {
   return (
@@ -22,7 +23,7 @@ export default function About() {
           <div className="relative md:col-span-5">
             <div data-reveal="clip" className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-accent-2">
               <Image
-                src="/images/profile.webp"
+                src={asset("/images/profile.webp")}
                 alt="Portrait of Muhammed Midlaj"
                 fill
                 sizes="(min-width: 768px) 40vw, 90vw"

@@ -5,6 +5,7 @@ import { serif } from "@/lib/fonts";
 import { profile } from "@/content/profile";
 import { BackToTop, LocalTime } from "@/components/ui/client-bits";
 import { FooterStatus, PlaneLanding } from "@/components/FooterBits";
+import { asset } from "@/lib/asset";
 
 const explore = [
   { label: "Work", href: "/#work" },
@@ -42,7 +43,7 @@ export default function Footer() {
   return (
     <footer className="relative isolate overflow-hidden bg-[#030a3b] text-white">
       <div className="absolute inset-x-0 -bottom-[8%] -top-[8%] -z-20" data-parallax="0.05" aria-hidden="true">
-        <Image src="/images/footer-twilight.webp" alt="" fill sizes="100vw" className="object-cover object-[50%_60%]" />
+        <Image src={asset("/images/footer-twilight.webp")} alt="" fill sizes="100vw" className="object-cover object-[50%_60%]" />
       </div>
       <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
         <div className="absolute inset-x-0 top-0 h-[30vh] bg-linear-to-b from-[#0a1352] via-[#0a1352]/70 to-transparent" />
