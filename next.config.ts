@@ -1,22 +1,26 @@
 import type { NextConfig } from "next";
 
-const isGithubActions = process.env.GITHUB_ACTIONS || false;
-let assetPrefix = "";
-let basePath = "";
-
-if (isGithubActions) {
-  const repo = process.env.GITHUB_REPOSITORY?.replace(/.*?\//, "");
-  assetPrefix = `/${repo}/`;
-  basePath = `/${repo}`;
-}
+const isGithubActions = Boolean(process.env.GITHUB_ACTIONS);
+const repo = process.env.GITHUB_REPOSITORY?.replace(/.*?\//, "") || "Portfolio";
+const basePath = isGithubActions ? `/${repo}` : "";
 
 const nextConfig: NextConfig = {
   output: "export",
-  images: { unoptimized: true },
   basePath,
+  images: {
+    unoptimized: true,
+  },
   env: {
     NEXT_PUBLIC_BASE_PATH: basePath,
-  }
+  },
+  turbopack: {
+    rules: {
+      "*.css": {
+        loaders: ["@tailwindcss/turbopack"],
+        as: "*.css",
+      },
+    },
+  },
 };
 
 export default nextConfig;
